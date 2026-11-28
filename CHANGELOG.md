@@ -2,6 +2,15 @@
 
 The full changelog, including cloud and dashboard changes, is at https://www.afterpack.dev/changelog.
 
+## 1.2.1 - 2026-11-28
+
+Light builds report their complexity
+
+### Fixed
+
+- **Engine:** A `light` build reports the complexity its string encoding adds instead of 0. Other presets now count the final string pass too, so their scores read slightly higher. The protected output is unchanged on every preset.
+- **Dashboard:** A build's inflation now compares input and output over the same files. Builds that ran some large files on the separate large-file lane showed it too high.
+
 ## 1.2.0 - 2026-11-28
 
 A file list for every build, and excluded files stay local
