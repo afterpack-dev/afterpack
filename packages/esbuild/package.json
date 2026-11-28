@@ -38,7 +38,7 @@
     "esbuild": ">=0.17.0"
   },
   "dependencies": {
-    "@afterpack/core": "~1.2.0",
+    "@afterpack/core": "~1.2.1",
     "@afterpack/integration-utils": "workspace:*"
   },
   "devDependencies": {

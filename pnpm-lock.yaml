@@ -27,8 +27,8 @@ importers:
   packages/angular:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -83,8 +83,8 @@ importers:
   packages/cli:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -136,8 +136,8 @@ importers:
   packages/esbuild:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -248,8 +248,8 @@ importers:
   packages/next:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -307,8 +307,8 @@ importers:
   packages/parcel:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -349,8 +349,8 @@ importers:
   packages/rollup:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -439,8 +439,8 @@ importers:
   packages/vite:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -498,8 +498,8 @@ importers:
   packages/webpack:
     dependencies:
       '@afterpack/core':
-        specifier: ~1.2.0
-        version: 1.2.0
+        specifier: ~1.2.1
+        version: 1.2.1
       '@afterpack/integration-utils':
         specifier: workspace:*
         version: link:../integration-utils
@@ -525,50 +525,50 @@ importers:
 
 packages:
 
-  '@afterpack/core-darwin-arm64@1.2.0':
-    resolution: {integrity: sha512-tu5fzLess+zyYlL1YyAK+bIoaFbKfMj2IIrnX+7wpYviUTnbNT4TNuWeD0ra6Q9yI9sfJ1oa3kTCV4kjAOzcWg==}
+  '@afterpack/core-darwin-arm64@1.2.1':
+    resolution: {integrity: sha512-8Ze9lTuNzHVbRjiuRQ4vKQpSWPjU4BUqVfTzdwNUpm7RHZC+V86X6emZ0jQMl7PrAgbhHTkl8kLEtMKNDXoklw==}
     engines: {node: '>= 18'}
     cpu: [arm64]
     os: [darwin]
 
-  '@afterpack/core-darwin-x64@1.2.0':
-    resolution: {integrity: sha512-oYle8Wy3oAmIYM5nfl7p9PVK22nXUU5rHeLQtlbsTHKhc8z8jv6TGJf/fvg2LEDM51PVxo60d7CNL8+1fzWuqw==}
+  '@afterpack/core-darwin-x64@1.2.1':
+    resolution: {integrity: sha512-nAnLEBsKdZsfXHBcyMjXA/SHyaYbntJrC7IYXHoNbRfDA9N8ZuQHl+SJz11HLiDy/oMh837QM7kWP0lv0OcEcQ==}
     engines: {node: '>= 18'}
     cpu: [x64]
     os: [darwin]
 
-  '@afterpack/core-linux-arm64-gnu@1.2.0':
-    resolution: {integrity: sha512-taawNQKIPAuOhuiIDYZRl+qGW3xhuEJJQ8Yy8FgWhebJpMa2k9dvxHHihTRilBCsJJ+VETCm2q1DuMp2i896Uw==}
+  '@afterpack/core-linux-arm64-gnu@1.2.1':
+    resolution: {integrity: sha512-zWvDkxPWkAeYv6qK/JWn5vC/ZCg+cXU/VLWLhnAbsP7OL7BjWtdobrZtIl6sRkXk1xpzFUMxdyGh4P28IA7//w==}
     engines: {node: '>= 18'}
     cpu: [arm64]
     os: [linux]
 
-  '@afterpack/core-linux-arm64-musl@1.2.0':
-    resolution: {integrity: sha512-jJPw4BRfU26MTcR1RLtmrKWSSD7FYuCsoJ7vsaMvUUY3F603ccTB3FxVi/vpR5SkKrDmbzdhEK6vjkLgEnA1Mg==}
+  '@afterpack/core-linux-arm64-musl@1.2.1':
+    resolution: {integrity: sha512-ExWTC/6Urj3GMM3iHa/ikm9lKiwVuky4CHlknCTDO+OQqNIogMyiRSmJ8vH8qH7mz016JLm1pt9qevPgMx9kIw==}
     engines: {node: '>= 18'}
     cpu: [arm64]
     os: [linux]
 
-  '@afterpack/core-linux-x64-gnu@1.2.0':
-    resolution: {integrity: sha512-5PbT69KcK54ay4Q+VQGGGthBKIiZoxL6P7Qrl5Wc5FAXBlUUUcoDxMLlLzwmJzTSDlKUqxQvTvprjpRa8UBTog==}
+  '@afterpack/core-linux-x64-gnu@1.2.1':
+    resolution: {integrity: sha512-xvGba3h4OKrdrmYsBfElXpIqsVvw/gfsWj+bcqNGkDsNAilKcNWFENepOx3btp7XFoGH13s9JmABwEyFIBlCuA==}
     engines: {node: '>= 18'}
     cpu: [x64]
     os: [linux]
 
-  '@afterpack/core-linux-x64-musl@1.2.0':
-    resolution: {integrity: sha512-ary4v61ocxqgbnfQODa1yObxR0pscUXG95zF7Giy7IlI+gC9lkmfLEANvfmm2sgiom1syc+i749rA0/G4Q2CZQ==}
+  '@afterpack/core-linux-x64-musl@1.2.1':
+    resolution: {integrity: sha512-q3Ws6GU6OtjYjv2wom/dnvdfntkNhEiOI1Kn5SJ2Ls1OlMdwIAHjx1sPVCg1oR98SMjrKPMsgAouDU11jC1ZOw==}
     engines: {node: '>= 18'}
     cpu: [x64]
     os: [linux]
 
-  '@afterpack/core-win32-x64-msvc@1.2.0':
-    resolution: {integrity: sha512-cDHJVoKUmLhoJ2ieR6z8UzJByBakpmyBwjfbO5No2dpV6/ceuIDnYlgl7bZjnqGA0lfozoWeis0+y/qUXZLMsg==}
+  '@afterpack/core-win32-x64-msvc@1.2.1':
+    resolution: {integrity: sha512-SVigBPT5jVvPOLFmTlHg9BQ5TrZeYBaOOraAqHhOq0dMAv7A4xTgwMMsbMqhNA+bzttTOrwo7lXkxB4SnhcDlA==}
     engines: {node: '>= 18'}
     cpu: [x64]
     os: [win32]
 
-  '@afterpack/core@1.2.0':
-    resolution: {integrity: sha512-NEqDI2WApdlV6KMwYXbEAWqa+9zxtX00tCHivoOtB1Qfb64KZg9jbesKGyNrVX6mQLmPUD6qo7vfSRqBDgGMbQ==}
+  '@afterpack/core@1.2.1':
+    resolution: {integrity: sha512-hLLggYCouaEGbOtGPG8eT4wGeoTWWOSOFvs/X5P9UMVOkE2tz8sHEfEjKsLwzR93hRVGJNGB8FXfV8AnyrSq7A==}
     engines: {node: '>= 18'}
 
   '@astrojs/compiler@4.0.0':
@@ -6187,36 +6187,36 @@ packages:
 
 snapshots:
 
-  '@afterpack/core-darwin-arm64@1.2.0':
+  '@afterpack/core-darwin-arm64@1.2.1':
     optional: true
 
-  '@afterpack/core-darwin-x64@1.2.0':
+  '@afterpack/core-darwin-x64@1.2.1':
     optional: true
 
-  '@afterpack/core-linux-arm64-gnu@1.2.0':
+  '@afterpack/core-linux-arm64-gnu@1.2.1':
     optional: true
 
-  '@afterpack/core-linux-arm64-musl@1.2.0':
+  '@afterpack/core-linux-arm64-musl@1.2.1':
     optional: true
 
-  '@afterpack/core-linux-x64-gnu@1.2.0':
+  '@afterpack/core-linux-x64-gnu@1.2.1':
     optional: true
 
-  '@afterpack/core-linux-x64-musl@1.2.0':
+  '@afterpack/core-linux-x64-musl@1.2.1':
     optional: true
 
-  '@afterpack/core-win32-x64-msvc@1.2.0':
+  '@afterpack/core-win32-x64-msvc@1.2.1':
     optional: true
 
-  '@afterpack/core@1.2.0':
+  '@afterpack/core@1.2.1':
     optionalDependencies:
-      '@afterpack/core-darwin-arm64': 1.2.0
-      '@afterpack/core-darwin-x64': 1.2.0
-      '@afterpack/core-linux-arm64-gnu': 1.2.0
-      '@afterpack/core-linux-arm64-musl': 1.2.0
-      '@afterpack/core-linux-x64-gnu': 1.2.0
-      '@afterpack/core-linux-x64-musl': 1.2.0
-      '@afterpack/core-win32-x64-msvc': 1.2.0
+      '@afterpack/core-darwin-arm64': 1.2.1
+      '@afterpack/core-darwin-x64': 1.2.1
+      '@afterpack/core-linux-arm64-gnu': 1.2.1
+      '@afterpack/core-linux-arm64-musl': 1.2.1
+      '@afterpack/core-linux-x64-gnu': 1.2.1
+      '@afterpack/core-linux-x64-musl': 1.2.1
+      '@afterpack/core-win32-x64-msvc': 1.2.1
 
   '@astrojs/compiler@4.0.0': {}
 
