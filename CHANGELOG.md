@@ -2,6 +2,15 @@
 
 The full changelog, including cloud and dashboard changes, is at https://www.afterpack.dev/changelog.
 
+## 1.2.2 - 2026-12-01
+
+Source maps from Pro cloud builds
+
+### Fixed
+
+- **Engine:** A Pro cloud build with `sourceMap.enabled` returns source maps that point back to your original sources, the same maps a local build writes. Before, cloud builds returned no maps for protected files. ([sourceMap](https://www.afterpack.dev/docs/config#sourcemap-enabled))
+- **Plugins:** A JS file the bundler emits as an asset, such as a Vite worker, gets its `.map` replaced with the map of the protected code, or removed when no map is written, instead of keeping the map of the original file.
+
 ## 1.2.1 - 2026-11-28
 
 Light builds report their complexity
