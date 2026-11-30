@@ -43,7 +43,13 @@ export function collectBundleJs(bundle: OutputBundleLike, outDir: string): Bundl
     const filePath = resolve(outDir, fileName);
     files.push(filePath);
     entries.set(filePath, entry);
-    inputs.set(filePath, { source, sourceMap: entry.map ? entry.map.toString() : null });
+    const sourceMap =
+      entry.type === "chunk"
+        ? entry.map
+          ? entry.map.toString()
+          : null
+        : assetText(bundle[siblingMapName(fileName)]);
+    inputs.set(filePath, { source, sourceMap });
   }
   return { files, inputs, entries };
 }
@@ -129,6 +135,17 @@ function dataUri(json: string): string {
   return `data:application/json;charset=utf-8;base64,${Buffer.from(json, "utf8").toString("base64")}`;
 }
 
+function siblingMapName(fileName: string): string {
+  return `${fileName}.map`;
+}
+
+function assetText(entry: BundleEntryLike | undefined): string | null {
+  if (entry?.type !== "asset" || entry.source === undefined) return null;
+  return typeof entry.source === "string"
+    ? entry.source
+    : Buffer.from(entry.source).toString("utf8");
+}
+
 export function applyBundleOutput(
   bundle: OutputBundleLike,
   entry: BundleEntryLike,
@@ -136,7 +153,16 @@ export function applyBundleOutput(
   policy: ReportPolicy,
 ): void {
   if (entry.type !== "chunk") {
-    entry.source = out.code;
+    const mapName = siblingMapName(entry.fileName);
+    const sibling = bundle[mapName];
+    let url: string | null = null;
+    if (sibling?.type === "asset" && policy.sourceMap && out.sourceMap != null) {
+      sibling.source = out.sourceMap;
+      url = basename(mapName);
+    } else if (sibling?.type === "asset") {
+      delete bundle[mapName];
+    }
+    entry.source = withSourceMappingURL(out.code, policy.emitSourceMappingURL ? url : null);
     return;
   }
   const mapName = entry.sourcemapFileName ?? null;

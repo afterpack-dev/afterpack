@@ -1,13 +1,16 @@
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
+  applyBundleOutput,
   type BundleEntryLike,
+  collectBundleJs,
   type OutputBundleLike,
   regenerateCompressedSiblings,
   sourceTypeForBundle,
   sriPluginRefusal,
   stripBundleCssSourceMaps,
 } from "./bundle.js";
+import type { ReportPolicy } from "./policy.js";
 
 describe("stripBundleCssSourceMaps", () => {
   it("deletes every CSS map and the trailer that points at it, and nothing else", () => {
@@ -93,5 +96,59 @@ describe("sriPluginRefusal", () => {
     expect(sriPluginRefusal([{ name: "@foo/subresource-integrity" }], "x")).not.toBeNull();
     expect(sriPluginRefusal([{ name: "vite-plugin-react" }, { name: "legacy" }], "x")).toBeNull();
     expect(sriPluginRefusal(undefined, "x")).toBeNull();
+  });
+});
+
+describe("a JS file the bundler emitted as an asset", () => {
+  const policy = (sourceMap: boolean, emitSourceMappingURL = false) =>
+    ({ sourceMap, emitSourceMappingURL }) as ReportPolicy;
+  const workerBundle = (): OutputBundleLike => ({
+    "assets/worker.js": {
+      type: "asset",
+      fileName: "assets/worker.js",
+      source: "self.onmessage=()=>{}\n//# sourceMappingURL=worker.js.map\n",
+    },
+    "assets/worker.js.map": {
+      type: "asset",
+      fileName: "assets/worker.js.map",
+      source: new TextEncoder().encode('{"version":3,"mappings":"","sources":["w.ts"]}'),
+    },
+  });
+
+  it("reads its sibling map as the input map", () => {
+    const { inputs } = collectBundleJs(workerBundle(), "/out");
+    expect(inputs.get("/out/assets/worker.js")?.sourceMap).toBe(
+      '{"version":3,"mappings":"","sources":["w.ts"]}',
+    );
+  });
+
+  it("writes the obfuscated map into its sibling and points at it when asked", () => {
+    const bundle = workerBundle();
+    const entry = bundle["assets/worker.js"];
+    applyBundleOutput(
+      bundle,
+      entry,
+      { path: "/out/assets/worker.js", code: "x()", sourceMap: '{"composed":1}' },
+      policy(true, true),
+    );
+    expect(bundle["assets/worker.js.map"].source).toBe('{"composed":1}');
+    expect(entry.source).toBe("x()\n//# sourceMappingURL=worker.js.map\n");
+  });
+
+  it("drops a sibling map it cannot replace, and the trailer that points at it", () => {
+    const bundle = workerBundle();
+    const entry = bundle["assets/worker.js"];
+    applyBundleOutput(
+      bundle,
+      entry,
+      {
+        path: "/out/assets/worker.js",
+        code: "x()\n//# sourceMappingURL=worker.js.map\n",
+        sourceMap: null,
+      },
+      policy(true),
+    );
+    expect(bundle["assets/worker.js.map"]).toBeUndefined();
+    expect(entry.source).toBe("x()\n");
   });
 });
