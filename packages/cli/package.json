@@ -23,7 +23,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@afterpack/core": "~1.2.1",
+    "@afterpack/core": "~1.2.2",
     "@afterpack/integration-utils": "workspace:*"
   },
   "devDependencies": {
